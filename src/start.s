@@ -6,4 +6,10 @@ b start
 .org 64
 
 start:
-    b start
+    ldr x1, =0x801000000
+    mov sp, x1
+
+    bl kmain
+
+    nothing:
+        b nothing
