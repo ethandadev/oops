@@ -4,6 +4,6 @@ mkdir -p build            # built files go here
 
 clang --target=aarch64-none-elf -c src/start.s -o build/start.o
 clang --target=aarch64-none-elf -ffreestanding -c src/kernel.c -o build/kernel.o
-ld.lld -Ttext=0x800000000 build/kernel.o -o build/kernel.elf
+ld.lld -Ttext=0x800000000 build/start.o build/kernel.o -o build/kernel.elf
 /opt/homebrew/opt/llvm/bin/llvm-objcopy -O binary build/kernel.elf build/Image
 ~/notvm/target/release/notvm --kernel build/Image
