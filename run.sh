@@ -2,7 +2,7 @@ set -e
 cd "$(dirname "$0")"      # always work from the project folder
 mkdir -p build            # built files go here
 
-clang --target=aarch64-none-elf -c src/kernel.s -o build/kernel.o
+clang --target=aarch64-none-elf -c src/start.s -o build/start.o
 ld.lld -Ttext=0x800000000 build/kernel.o -o build/kernel.elf
 /opt/homebrew/opt/llvm/bin/llvm-objcopy -O binary build/kernel.elf build/Image
 ~/notvm/target/release/notvm --kernel build/Image
