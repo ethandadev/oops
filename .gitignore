@@ -1,0 +1,3 @@
+# built files: run.sh makes them again
+build/
+.DS_Store
