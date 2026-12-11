@@ -3,6 +3,14 @@ void putc(char c) {
     *uart = c;
 }
 
+void puts(char *s) {
+    while (*s != 0) {
+        putc(*s);
+        s = s + 1;
+    }
+}
+
+
 void kmain() {
-    putc('Z');
+    puts("Hi");
 }
