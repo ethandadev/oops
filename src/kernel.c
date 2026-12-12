@@ -106,6 +106,9 @@ void crashed() {
     puts("   why   :  0x");
     puthex(why);
     newline();
+    puts("   kind  :  0x");
+    puthex(why >> 26);
+    newline();
     puts("--------------------------------");
     newline();
     puts("         system halted          ");
