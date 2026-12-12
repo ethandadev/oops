@@ -60,10 +60,12 @@ void kmain() {
             newline();
             puts("> ");
         } else if (key == 127) {
-            putc('\b');
-            putc(' ');
-            putc('\b');
-            len = len - 1;
+            if (len > 0){
+                putc('\b');
+                putc(' ');
+                putc('\b');
+                len = len - 1;
+            }
         } else {
             line[len] = key;
             len = len + 1;
