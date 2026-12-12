@@ -13,3 +13,8 @@ start:
 
     nothing:
         b nothing
+
+.balign 2048
+vectors:
+    .org vectors + 0x200
+    b crashed
