@@ -28,6 +28,11 @@ void kmain() {
     puts("> ");
     while (1) {
         char key = getc();
-        putc(key);
+        if (key == 13) {
+            newline();
+            puts("> ");
+        } else {
+            putc(key);
+        }
     }
 }
