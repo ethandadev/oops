@@ -63,6 +63,7 @@ void kmain() {
             putc('\b');
             putc(' ');
             putc('\b');
+            len = len - 1;
         } else {
             line[len] = key;
             len = len + 1;
