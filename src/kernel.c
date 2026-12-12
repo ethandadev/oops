@@ -23,7 +23,18 @@ char getc() {
 }
 
 int equal(char *a, char *b) {
-    
+    while (*a != 0) {
+        if (*a != *b) {
+            return 0;
+        }
+        a = a + 1;
+        b = b + 1;
+    }
+
+    if (*b == 0) {
+        return 1;
+    }
+    return 0;
 }
 
 void kmain() {
