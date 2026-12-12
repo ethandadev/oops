@@ -26,4 +26,6 @@ void kmain() {
     puts("Welcome to oops!");
     newline();
     puts("> ");
+    char key = getc();
+    putc(key);
 }
