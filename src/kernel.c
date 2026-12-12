@@ -52,6 +52,8 @@ void kmain() {
             newline();
             if (equal(line, "hello")) {
                 puts("Hello from oops!");
+            } else if (equal(line, "help")) {
+                puts("commands: hello, help");
             } else {
                 puts("unknown command");
             }
