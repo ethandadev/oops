@@ -22,6 +22,10 @@ char getc() {
     return *data;
 }
 
+int equal(char *a, char *b) {
+    
+}
+
 void kmain() {
     char line[64];
     int len = 0;
