@@ -89,12 +89,26 @@ void puthex(unsigned long n) {
 }
 
 void crashed() {
-    puts("KERNEL CRASHED");
     unsigned long where;
+    unsigned long why;
     __asm__("mrs %0, elr_el1" : "=r"(where));
+    __asm__("mrs %0, esr_el1" : "=r"(why));
     newline();
-    puts("at 0x");
+    puts("================================");
+    newline();
+    puts("        KERNEL CRASHED          ");
+    newline();
+    puts("================================");
+    newline();
+    puts("   where :  0x");
     puthex(where);
+    newline();
+    puts("   why   :  0x");
+    puthex(why);
+    newline();
+    puts("--------------------------------");
+    newline();
+    puts("         system halted          ");
     while (1) {
     }
 }
