@@ -10,7 +10,12 @@ void puts(char *s) {
     }
 }
 
+void newline() {
+    putc('\n');
+}
 
 void kmain() {
-    puts("Hi");
+    puts("Welcome to oops!");
+    newline();
+    puts("> ");
 }
