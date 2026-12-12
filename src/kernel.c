@@ -78,6 +78,8 @@ void kmain() {
                 puts("Hello from oops!");
             } else if (equal(line, "help")) {
                 puts("commands: hello, help");
+            } else if (equal(line, "crash")) {
+                __asm__("udf #0");
             } else {
                 puts("unknown command");
             }
