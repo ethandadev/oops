@@ -60,6 +60,14 @@ void putnum(int n) {
     }
 }
 
+void puthexdigit(int n) {
+    if (n < 10) {
+        putdigit(n);
+    } else {
+        putc('a' + (n%10));
+    }
+}
+
 void crashed() {
     puts("KERNEL CRASHED");
     while (1) {
@@ -71,7 +79,7 @@ void kmain() {
     int len = 0;
 
     puts("Welcome to oops!");
-    putnum(0);
+    puthexdigit(11);
     newline();
     puts("> ");
     while (1) {
