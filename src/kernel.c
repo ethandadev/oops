@@ -41,12 +41,17 @@ void putdigit(int n) {
     putc('0' + n);
 }
 
+void putnum(int n) {
+    putdigit(n/10);
+    putdigit(n%10);
+}
+
 void kmain() {
     char line[64];
     int len = 0;
 
     puts("Welcome to oops!");
-    putdigit(7);
+    putnum(42);
     newline();
     puts("> ");
     while (1) {
