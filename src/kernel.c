@@ -42,6 +42,9 @@ void putdigit(int n) {
 }
 
 void putnum(int n) {
+    if (n == 0) {
+        putdigit(0);
+    }
     char digits[20];
     int count = 0;
 
@@ -62,7 +65,7 @@ void kmain() {
     int len = 0;
 
     puts("Welcome to oops!");
-    putnum(123);
+    putnum(0);
     newline();
     puts("> ");
     while (1) {
