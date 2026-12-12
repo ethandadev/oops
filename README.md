@@ -6,9 +6,9 @@ It runs on [notVM](https://github.com/ethandadev/notvm).
 ## What it does
 
 - Prints text through the serial port
-- Has a `print` function and a stack
 - Is a simple interactable shell with 3 commands (`hello`, `help`, and `crash`)
 - A kernel panic screen
+- No OS underneath, pure C and ARMx64 assembly
 
 ## Run it
 
