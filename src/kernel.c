@@ -23,6 +23,9 @@ char getc() {
 }
 
 void kmain() {
+    char line[64];
+    int len = 0;
+
     puts("Welcome to oops!");
     newline();
     puts("> ");
