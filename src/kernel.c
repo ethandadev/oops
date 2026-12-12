@@ -83,7 +83,7 @@ void kmain() {
             if (strings_equal(line, "hello")) {
                 puts("Hello from oops!");
             } else if (strings_equal(line, "help")) {
-                puts("commands: hello, help");
+                puts("commands: hello, help, crash");
             } else if (strings_equal(line, "crash")) {
                 __asm__("udf #0");
             } else {
