@@ -1,26 +1,4 @@
-void putc(char c) {
-    char *uart = (char *)0x201000000;
-    *uart = c;
-}
-
-void puts(char *s) {
-    while (*s != 0) {
-        putc(*s);
-        s = s + 1;
-    }
-}
-
-void newline() {
-    putc('\n');
-}
-
-char getc() {
-    volatile char *flag = (volatile char *)0x201000018;
-    while ((*flag & 16)!= 0) {
-    }
-    volatile char *data = (volatile char *)0x201000000;
-    return *data;
-}
+#include "uart.h"
 
 int strings_equal(char *a, char *b) {
     while (*a != 0) {
