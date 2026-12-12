@@ -42,13 +42,18 @@ void putdigit(int n) {
 }
 
 void putnum(int n) {
-    char digits[20];    // boxes to hold the digits
-    int count = 0;      // how many boxes are filled
+    char digits[20];
+    int count = 0;
 
     while (n > 0) {
-        digits[count] = n % 10;   // grab the last digit
-        count = count + 1;        // move to the next box
-        n = n / 10;               // cut off that digit
+        digits[count] = n % 10; 
+        count = count + 1; 
+        n = n / 10;
+    }
+
+    while (count > 0) {
+        count = count - 1;        // step back one box
+        putdigit(digits[count]);         // print what's in that box
     }
 }
 
