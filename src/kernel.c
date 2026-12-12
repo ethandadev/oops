@@ -42,8 +42,14 @@ void putdigit(int n) {
 }
 
 void putnum(int n) {
-    putdigit(n/10);
-    putdigit(n%10);
+    char digits[20];    // boxes to hold the digits
+    int count = 0;      // how many boxes are filled
+
+    while (n > 0) {
+        digits[count] = n % 10;   // grab the last digit
+        count = count + 1;        // move to the next box
+        n = n / 10;               // cut off that digit
+    }
 }
 
 void kmain() {
@@ -51,7 +57,7 @@ void kmain() {
     int len = 0;
 
     puts("Welcome to oops!");
-    putnum(42);
+    putnum(123);
     newline();
     puts("> ");
     while (1) {
