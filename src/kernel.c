@@ -14,6 +14,10 @@ void newline() {
     putc('\n');
 }
 
+char getc() {
+    volatile char *flag = (volatile char *)0x201000018;
+}
+
 void kmain() {
     puts("Welcome to oops!");
     newline();
