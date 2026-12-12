@@ -37,11 +37,16 @@ int equal(char *a, char *b) {
     return 0;
 }
 
+void putdigit(int n) {
+    putc('0' + n);
+}
+
 void kmain() {
     char line[64];
     int len = 0;
 
     puts("Welcome to oops!");
+    putdigit(7);
     newline();
     puts("> ");
     while (1) {
