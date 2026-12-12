@@ -90,6 +90,11 @@ void puthex(unsigned long n) {
 
 void crashed() {
     puts("KERNEL CRASHED");
+    unsigned long where;
+    __asm__("mrs %0, elr_el1" : "=r"(where));
+    newline();
+    puts("at 0x");
+    puthex(where);
     while (1) {
     }
 }
@@ -99,7 +104,6 @@ void kmain() {
     int len = 0;
 
     puts("Welcome to oops!");
-    puthex(255);
     newline();
     puts("> ");
     while (1) {
