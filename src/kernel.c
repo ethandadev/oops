@@ -60,6 +60,12 @@ void putnum(int n) {
     }
 }
 
+void crashed() {
+    puts("KERNEL CRASHED");
+    while (1) {
+    }
+}
+
 void kmain() {
     char line[64];
     int len = 0;
