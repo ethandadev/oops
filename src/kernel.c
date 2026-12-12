@@ -17,8 +17,9 @@ void newline() {
 char getc() {
     volatile char *flag = (volatile char *)0x201000018;
     while ((*flag & 16)!= 0) {
-
     }
+    volatile char *data = (volatile char *)0x201000000;
+    return *data;
 }
 
 void kmain() {
