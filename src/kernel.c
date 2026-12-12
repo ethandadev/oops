@@ -67,9 +67,11 @@ void kmain() {
                 len = len - 1;
             }
         } else {
-            line[len] = key;
-            len = len + 1;
-            putc(key);
+            if (len < 63) {
+                line[len] = key;
+                len = len + 1;
+                putc(key);
+            }
         }
     }
 }
