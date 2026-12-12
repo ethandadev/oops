@@ -22,7 +22,7 @@ char getc() {
     return *data;
 }
 
-int equal(char *a, char *b) {
+int strings_equal(char *a, char *b) {
     while (*a != 0) {
         if (*a != *b) {
             return 0;
@@ -74,11 +74,11 @@ void kmain() {
             line[len] = 0;
             len = 0;
             newline();
-            if (equal(line, "hello")) {
+            if (strings_equal(line, "hello")) {
                 puts("Hello from oops!");
-            } else if (equal(line, "help")) {
+            } else if (strings_equal(line, "help")) {
                 puts("commands: hello, help");
-            } else if (equal(line, "crash")) {
+            } else if (strings_equal(line, "crash")) {
                 __asm__("udf #0");
             } else {
                 puts("unknown command");
