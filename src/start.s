@@ -9,6 +9,10 @@ start:
     ldr x1, =0x801000000
     mov sp, x1
 
+    ldr x1, = vectors
+    msr vbar_el1, x1
+    isb
+
     bl kmain
 
     nothing:
