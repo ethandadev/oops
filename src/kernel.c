@@ -32,6 +32,8 @@ void kmain() {
     while (1) {
         char key = getc();
         if (key == 13) {
+            line[len] = 0;
+            len = 0;
             newline();
             puts("> ");
         } else {
