@@ -35,6 +35,8 @@ void kmain() {
             newline();
             puts("> ");
         } else {
+            line[len] = key;
+            len = len + 1;
             putc(key);
         }
     }
