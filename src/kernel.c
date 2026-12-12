@@ -50,7 +50,11 @@ void kmain() {
             line[len] = 0;
             len = 0;
             newline();
-            puts(line);
+            if (equal(line, "hello")) {
+                puts("Hello from oops!");
+            } else {
+                puts("unknown command");
+            }
             newline();
             puts("> ");
         } else {
