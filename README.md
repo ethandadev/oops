@@ -7,6 +7,8 @@ It runs on [notVM](https://github.com/ethandadev/notvm).
 
 - Prints text through the serial port
 - Has a `print` function and a stack
+- Is a simple interactable shell with 3 commands (`hello`, `help`, and `crash`)
+- A kernel panic screen
 
 ## Run it
 
