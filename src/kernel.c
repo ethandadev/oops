@@ -56,9 +56,9 @@ void program_crashed(unsigned long number) {
         puts("program asked for help!");
         newline();
         if (number == 64){
-            puts("program wants to write");
+            puts("program wants to write!");
         } else {
-            puts("unknown request");
+            puts("unknown request.");
         }
     } else {
         newline();
@@ -83,7 +83,7 @@ void program_crashed(unsigned long number) {
 
 void hello_program() {
     puts("hello from the 1st ever program :D");
-    __asm__("mov x8, 64\n svc 0");
+    __asm__("mov x8, 64\n mov x1, %0\n svc 0" :: "r"("svc request.") : "x8", "x1");
     while (1) {}
 }
 
