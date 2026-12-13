@@ -7,8 +7,8 @@ int strings_equal(char *a, char *b) {
         if (*a != *b) {
             return 0;
         }
-        a = a + 1;
-        b = b + 1;
+        a++;
+        b++;
     }
 
     if (*b == 0) {
@@ -89,12 +89,12 @@ void kmain() {
                 putc('\b');
                 putc(' ');
                 putc('\b');
-                len = len - 1;
+                len--;
             }
         } else {
             if (len < 63) {
                 line[len] = key;
-                len = len + 1;
+                len++;
                 putc(key);
             }
         }

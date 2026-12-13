@@ -6,7 +6,7 @@ void putc(char c) {
 void puts(char *s) {
     while (*s != 0) {
         putc(*s);
-        s = s + 1;
+        s++;
     }
 }
 
