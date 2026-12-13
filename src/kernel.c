@@ -50,9 +50,11 @@ void hello_program() {
     while (1) {}
 }
 
+__attribute__((aligned(16))) char user_stack[4096];
 void run_program() {
     __asm__("msr elr_el1, %0" :: "r"((unsigned long)hello_program));
     __asm__("msr spsr_el1, %0" :: "r"((unsigned long)0));
+    __asm__("msr sp_el0, %0" :: "r"((unsigned long)user_stack + 4096));
 }
 
 void kmain() {
