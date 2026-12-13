@@ -22,3 +22,5 @@ start:
 vectors:
     .org vectors + 0x200
     b crashed
+    .org vectors + 0x400
+    b crashed
