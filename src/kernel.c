@@ -62,7 +62,25 @@ void kmain() {
             if (strings_equal(line, "hello")) {
                 puts("Hello from oops!");
             } else if (strings_equal(line, "help")) {
-                puts("commands: hello, help, crash");
+                puts("oops commands");
+                newline();
+                puts("----------------------------");
+                newline();
+                puts("hello     say hi");
+                newline();
+                puts("help      show this menu");
+                newline();
+                puts("mem       show free memory");
+                newline();
+                puts("grab      take 16 bytes");
+                newline();
+                puts("drop      give them back");
+                newline();
+                puts("crash     break on purpose");
+                newline();
+                puts("exit      power off");
+                newline();
+                puts("----------------------------");
             } else if (strings_equal(line, "crash")) {
                 __asm__("udf #0");
             } else if (strings_equal(line, "mem")) {
