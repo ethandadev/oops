@@ -27,5 +27,5 @@ ended=$(date +%s%N)
 echo "   => built in $(((ended-began) / 1000000))ms"
 
 echo "===================="
-echo "   => booting oops (ctrl-a then X to quit)"
+echo "   => booting oops (ctrl-a then x to quit)"
 ~/notvm/target/release/notvm --kernel build/Image
