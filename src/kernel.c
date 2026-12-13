@@ -50,6 +50,11 @@ void hello_program() {
     while (1) {}
 }
 
+void run_program() {
+    __asm__("msr elr_el1, %0" :: "r"((unsigned long)hello_program));
+    __asm__("msr spsr_el1, %0" :: "r"((unsigned long)0));
+}
+
 void kmain() {
     char line[64];
     int len = 0;
