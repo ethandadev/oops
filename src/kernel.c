@@ -120,6 +120,8 @@ void kmain() {
                 __asm__("mrs %0, CurrentEL" : "=r"(level));
                 puts("I am at EL");
                 putnum(level >> 2);
+            } else if (strings_equal(line, "run")) {
+                run_program();
             } else {
                 puts("unknown command");
             }
