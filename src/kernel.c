@@ -99,7 +99,12 @@ void kmain() {
                 puts("dropped");
             } else if (strings_equal(line, "exit")) {
                 puts("Exiting oops...");
-                __asm__("ldr x0, =0x84000008; hvc #0");
+                __asm__("ldr x0, =0x84000008\n hvc 0");
+            } else if (strings_equal(line, "level")) {
+                unsigned long level;
+                __asm__("mrs %0, CurrentEL" : "=r"(level));
+                puts("I am at EL");
+                putnum(level >> 2);
             } else {
                 puts("unknown command");
             }
