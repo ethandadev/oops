@@ -2,6 +2,7 @@
 #include "number.h"
 
 extern char _end[];
+char *next = _end;
 
 int strings_equal(char *a, char *b) {
     while (*a != 0) {
@@ -44,6 +45,12 @@ void crashed() {
     puts("         system halted          ");
     while (1) {
     }
+}
+
+char* alloc(int size) {
+    char *start = next;
+    next = next + size;
+    return start;
 }
 
 void kmain() {
