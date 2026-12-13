@@ -79,6 +79,9 @@ void kmain() {
             } else if (strings_equal(line, "drop")) {
                 dealloc(last);
                 puts("dropped");
+            } else if (strings_equal(line, "exit")) {
+                puts("Exiting oops...");
+                __asm__("ldr x0, =0x84000008; hvc #0");
             } else {
                 puts("unknown command");
             }
