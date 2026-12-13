@@ -48,6 +48,7 @@ void crashed() {
 void kmain() {
     char line[64];
     int len = 0;
+    char *last = 0;
 
     puts("Welcome to oops!");
     newline();
@@ -72,8 +73,12 @@ void kmain() {
                 puthex(0x800FF0000 - (unsigned long)next);
             } else if (strings_equal(line, "grab")) {
                 char *allocated = alloc(16);
+                last = allocated;
                 puts("got 0x");
                 puthex((unsigned long)allocated);
+            } else if (strings_equal(line, "drop")) {
+                dealloc(last);
+                puts("dropped");
             } else {
                 puts("unknown command");
             }
