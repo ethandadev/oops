@@ -21,6 +21,6 @@ start:
 .balign 2048
 vectors:
     .org vectors + 0x200
-    b crashed
+    b kernel_crashed
     .org vectors + 0x400
-    b crashed
+    b program_crashed
