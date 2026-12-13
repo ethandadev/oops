@@ -45,6 +45,11 @@ void crashed() {
     }
 }
 
+void hello_program() {
+    puts("hello from the 1st ever program :D");
+    while (1) {}
+}
+
 void kmain() {
     char line[64];
     int len = 0;
@@ -79,6 +84,8 @@ void kmain() {
                 puts("crash     break on purpose");
                 newline();
                 puts("exit      power off");
+                newline();
+                puts("level     shows how powerful kernel is");
                 newline();
                 puts("----------------------------");
             } else if (strings_equal(line, "crash")) {
