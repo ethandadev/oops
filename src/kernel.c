@@ -77,7 +77,7 @@ void program_crashed() {
 
 void hello_program() {
     puts("hello from the 1st ever program :D");
-    __asm__("svc 1");
+    __asm__("mov x8, 64\n svc 0");
     while (1) {}
 }
 
