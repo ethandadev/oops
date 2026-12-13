@@ -68,6 +68,9 @@ void kmain() {
             } else if (strings_equal(line, "mem")) {
                 puts("kernel ends at 0x");
                 puthex((unsigned long)_end);
+                newline();
+                puts("free bytes: 0x");
+                puthex(0x800FF0000 - (unsigned long)_end);
             } else {
                 puts("unknown command");
             }
