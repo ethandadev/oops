@@ -1,8 +1,6 @@
 #include "uart.h"
 #include "number.h"
-
-extern char _end[];
-char *next = _end;
+#include "memory.h"
 
 int strings_equal(char *a, char *b) {
     while (*a != 0) {
@@ -45,15 +43,6 @@ void crashed() {
     puts("         system halted          ");
     while (1) {
     }
-}
-
-char* alloc(int size) {
-    char *start = next;
-    if ((unsigned long)start+size > 0x800FF0000) {
-        return 0;
-    }
-    next = next + size;
-    return start;
 }
 
 void kmain() {
