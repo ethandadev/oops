@@ -3,6 +3,9 @@
 extern char _end[];
 char *next = _end;
 
+char *freed[64];
+int freed_count = 0;
+
 char* alloc(int size) {
     char *start = next;
     if ((unsigned long)start+size > 0x800FF0000) {
@@ -10,4 +13,9 @@ char* alloc(int size) {
     }
     next = next + size;
     return start;
+}
+
+void dealloc(char *spot) {
+    freed[freed_count] = spot;
+    freed_count = freed_count + 1;
 }
