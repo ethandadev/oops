@@ -77,7 +77,7 @@ void kmain() {
                 puthex((unsigned long)_end);
                 newline();
                 puts("free bytes: 0x");
-                puthex(0x800FF0000 - (unsigned long)_end);
+                puthex(0x800FF0000 - (unsigned long)next);
             } else if (strings_equal(line, "grab")) {
                 char *allocated = alloc(16);
                 puts("got 0x");
