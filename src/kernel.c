@@ -45,7 +45,7 @@ void kernel_crashed() {
     }
 }
 
-void program_crashed() {
+void program_crashed(unsigned long number) {
     unsigned long where;
     unsigned long why;
     __asm__("mrs %0, elr_el1" : "=r"(where));
@@ -54,6 +54,12 @@ void program_crashed() {
     if (why>>26 == 0x15) {
         newline();
         puts("program asked for help!");
+        newline();
+        if (number == 64){
+            puts("program wants to write");
+        } else {
+            puts("unknown request");
+        }
     } else {
         newline();
         puts("+------------------------------+");
