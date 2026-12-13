@@ -20,6 +20,13 @@ char* alloc(int size) {
 }
 
 void dealloc(char *spot) {
+    int c = 0;
+    while (c < freed_count) {
+        if (freed[c] == spot) {
+            return;
+        }
+        c++;
+    }
     freed[freed_count] = spot;
     freed_count = freed_count + 1;
 }
