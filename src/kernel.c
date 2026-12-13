@@ -1,6 +1,8 @@
 #include "uart.h"
 #include "number.h"
 
+extern char _end[];
+
 int strings_equal(char *a, char *b) {
     while (*a != 0) {
         if (*a != *b) {
@@ -63,6 +65,9 @@ void kmain() {
                 puts("commands: hello, help, crash");
             } else if (strings_equal(line, "crash")) {
                 __asm__("udf #0");
+            } else if (strings_equal(line, "mem")) {
+                puts("kernel ends at 0x");
+                puthex((unsigned long)_end);
             } else {
                 puts("unknown command");
             }
