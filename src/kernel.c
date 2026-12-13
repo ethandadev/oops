@@ -78,6 +78,10 @@ void kmain() {
                 newline();
                 puts("free bytes: 0x");
                 puthex(0x800FF0000 - (unsigned long)_end);
+            } else if (strings_equal(line, "grab")) {
+                char *allocated = alloc(16);
+                puts("got 0x");
+                puthex((unsigned long)allocated);
             } else {
                 puts("unknown command");
             }
