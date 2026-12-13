@@ -46,33 +46,37 @@ void kernel_crashed() {
 }
 
 void program_crashed() {
-        unsigned long where;
+    unsigned long where;
     unsigned long why;
     __asm__("mrs %0, elr_el1" : "=r"(where));
     __asm__("mrs %0, esr_el1" : "=r"(why));
-    newline();
-    puts("+------------------------------+");
-    newline();
-    puts("|       PROGRAM CRASHED        |");
-    newline();
-    puts("+------------------------------+");
-    newline();
-    puts("   where :  0x");
-    puthex(where);
-    newline();
-    puts("   kind  :  0x");
-    puthex(why >> 26);
-    newline();
-    puts("+------------------------------+");
-    newline();
-    puts("   your kernel is still alive   ");
-    while (1) {
+
+    if (why == 0x56000000) {
+        puts("program asked for help!");
+    } else {
+        newline();
+        puts("+------------------------------+");
+        newline();
+        puts("|       PROGRAM CRASHED        |");
+        newline();
+        puts("+------------------------------+");
+        newline();
+        puts("   where :  0x");
+        puthex(where);
+        newline();
+        puts("   kind  :  0x");
+        puthex(why >> 26);
+        newline();
+        puts("+------------------------------+");
+        newline();
+        puts("   your kernel is still alive   ");
     }
+    while (1) {}
 }
 
 void hello_program() {
     puts("hello from the 1st ever program :D");
-    __asm__("udf 0");
+    __asm__("svc 0");
     while (1) {}
 }
 
