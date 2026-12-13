@@ -7,6 +7,10 @@ char *freed[64];
 int freed_count = 0;
 
 char* alloc(int size) {
+    if (freed_count > 0) {
+        freed_count = freed_count - 1;
+        return freed[freed_count];
+    }
     char *start = next;
     if ((unsigned long)start+size > 0x800FF0000) {
         return 0;
