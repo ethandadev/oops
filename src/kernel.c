@@ -85,6 +85,7 @@ void hello_program() {
     __asm__("mov x8, 64\n mov x1, %0\n svc 0" :: "r"("svc request.") : "x8", "x1");
     newline();
     puts("12345");
+    __asm__("mov x8, 93\n svc 0" ::: "x8");
     while (1) {}
 }
 
