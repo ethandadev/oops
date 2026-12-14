@@ -52,8 +52,6 @@ void program_crashed(unsigned long number, char *text) {
     __asm__("mrs %0, esr_el1" : "=r"(why));
 
     if (why>>26 == 0x15) {
-        newline();
-        puts("program asked for help!");
         if (number == 64){
             puts(text);
         } else {
