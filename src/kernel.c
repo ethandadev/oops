@@ -2,6 +2,8 @@
 #include "number.h"
 #include "memory.h"
 
+void shell();
+
 int strings_equal(char *a, char *b) {
     while (*a != 0) {
         if (*a != *b) {
@@ -57,6 +59,8 @@ void program_crashed(unsigned long number, char *text) {
         } else if (number == 93) {
             newline();
             puts("program exited"); 
+            __asm__("msr elr_el1, %0" :: "r"((unsigned long)shell));
+            __asm__("msr spsr_el1, %0" :: "r"((unsigned long)5));
         } else {
             newline();
             puts("unknown svc request.");
@@ -106,7 +110,7 @@ void shell() {
     char *last = 0;
     newline();
     puts("> ");
-    
+
     while (1) {
         char key = getc();
         if (key == 13) {
