@@ -77,8 +77,8 @@ void program_crashed(unsigned long number, char *text) {
         puts("+------------------------------+");
         newline();
         puts("   your kernel is still alive   ");
+        while (1) {}
     }
-    while (1) {}
 }
 
 void hello_program() {
