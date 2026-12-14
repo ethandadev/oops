@@ -24,7 +24,9 @@ vectors:
     b kernel_crashed
     .org vectors + 0x400
     stp x0, x1, [sp, -16]!
+    stp x2, x3, [sp, -16]!
     mov x0, x8
     bl program_crashed
+    ldp x2, x3, [sp], 16
     ldp x0, x1, [sp], 16
     eret
