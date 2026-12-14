@@ -54,9 +54,11 @@ void program_crashed(unsigned long number, char *text) {
     if (why>>26 == 0x15) {
         if (number == 64){
             puts(text);
+        } else if (number == 93) {
+            puts("program exited"); 
         } else {
             newline();
-            puts("unknown request.");
+            puts("unknown svc request.");
         }
     } else {
         newline();
