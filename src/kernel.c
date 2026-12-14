@@ -55,6 +55,7 @@ void program_crashed(unsigned long number, char *text) {
         if (number == 64){
             puts(text);
         } else if (number == 93) {
+            newline();
             puts("program exited"); 
         } else {
             newline();
@@ -99,14 +100,13 @@ void run_program() {
     __asm__("eret");
 }
 
-void kmain() {
+void shell() {
     char line[64];
     int len = 0;
     char *last = 0;
-
-    puts("Welcome to oops!");
     newline();
     puts("> ");
+    
     while (1) {
         char key = getc();
         if (key == 13) {
@@ -183,4 +183,9 @@ void kmain() {
             }
         }
     }
+}
+
+void kmain() {
+    puts("Welcome to oops!");
+    shell();
 }
