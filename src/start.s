@@ -24,4 +24,5 @@ vectors:
     b kernel_crashed
     .org vectors + 0x400
     mov x0, x8
-    b program_crashed
+    bl program_crashed
+    eret
